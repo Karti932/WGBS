@@ -1,0 +1,18 @@
+# Data & results
+data/
+logs/
+results/
+
+# FASTQ files
+*.fastq
+*.fastq.gz
+
+# Python cache
+__pycache__/
+*.pyc
+logs/
+results/
+data/raw/
+data/trimmed/
+*.fastq
+*.fastq.gz

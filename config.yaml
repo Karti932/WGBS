@@ -1,0 +1,49 @@
+# ===============================
+# WGBS Pipeline Configuration
+# ===============================
+
+# -------- General paths --------
+input_dir: data/raw
+output_dir: results
+
+# -------- Reference genome -----
+genome_folder: /home/karthik/genomes/hg38
+
+# -------- Compute resources ----
+threads: 4
+
+# -------- External tools -------
+# If tools are in PATH, names are enough.
+# If not, give full paths.
+tools:
+  fastqc: fastqc
+  trim_galore: trim_galore
+  bismark: bismark
+  samtools: samtools
+  bismark_methylation_extractor: bismark_methylation_extractor
+
+# -------- Cancer screening markers --------
+# NOTE: These are EXAMPLE regions (demo-safe)
+# Replace with real CpG islands/promoters later
+
+cancer_markers:
+  - name: MGMT_Promoter
+    chr: chr10
+    start: 131264000
+    end: 131265000
+    type: hypermethylation
+    cancer_type: Glioblastoma
+
+  - name: BRCA1_Promoter
+    chr: chr17
+    start: 43124000
+    end: 43125000
+    type: hypermethylation
+    cancer_type: Breast Cancer
+
+  - name: LINE1_Global
+    chr: chr1
+    start: 1000000
+    end: 2000000
+    type: hypomethylation
+    cancer_type: Pan-Cancer
